@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nexus University Admission Website">
+    <title>Nexus University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="University Logo">
+            <h2>Nexus University</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#admission">Admission</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Admissions Open 2026</h1>
+            <p>Start Your Future With Nexus University.</p>
+            <a href="#admission" class="btn">Apply Now</a>
+        </div>
+    </section>
+    <section id="about">
+        <h2>About Our University</h2>
+        <p>
+            Nexus University is committed to providing quality education,
+            modern facilities, and excellent learning opportunities.
+        </p>
+        <h3>Why Choose Us?</h3>
+        <ul>
+            <li>Experienced Faculty</li>
+            <li>Modern Computer Labs</li>
+            <li>Digital Library</li>
+            <li>Scholarships Available</li>
+        </ul>
+    </section>
+    <section id="courses">
+        <h2>Our Programs</h2>
+        <table border="1">
+            <tr>
+                <th>Program</th>
+                <th>Duration</th>
+                <th>Fee</th>
+            </tr>
+            <tr>
+                <td>BS Computer Science</td>
+                <td>4 Years</td>
+                <td>150,000</td>
+            </tr>
+            <tr>
+                <td>BS Information Technology</td>
+                <td>4 Years</td>
+                <td>145,000</td>
+            </tr>
+            <tr>
+                <td>BS Artificial Intelligence</td>
+                <td>4 Years</td>
+                <td>170,000</td>
+            </tr>
+            <tr>
+                <td>BBA</td>
+                <td>4 Years</td>
+                <td>140,000</td>
+            </tr>
+        </table>
+    </section>
+    <section id="admission">
+        <h2>Admission Form</h2>
+        <form>
+            <label for="name">Full Name</label><br>
+            <input type="text" id="name" placeholder="Enter your name" required><br><br>
+            <label for="email">Email</label><br>
+            <input type="email" id="email" placeholder="Enter your email" required><br><br>
+            <label for="phone">Phone Number</label><br>
+            <input type="tel" id="phone" placeholder="03XX-XXXXXXX" required><br><br>
+            <label for="dob">Date of Birth</label><br>
+            <input type="date" id="dob" required><br><br>
+            <label>Gender</label><br>
+            <input type="radio" id="male" name="gender">
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender">
+            <label for="female">Female</label>
+            <br><br>
+            <label for="program">Select Program</label><br>
+            <select id="program">
+                <option>BS Computer Science</option>
+                <option>BS Information Technology</option>
+                <option>BS Artificial Intelligence</option>
+                <option>BBA</option>
+            </select>
+            <br><br>
+            <label for="address">Address</label><br>
+            <textarea id="address" rows="5" placeholder="Enter your address"></textarea>
+            <br><br>
+            <input type="checkbox" id="agree" required>
+            <label for="agree">
+                I agree to the terms and conditions.
+            </label>
+            <br><br>
+            <button type="submit">Submit Application</button>
+        </form>
+    </section>
+    <section id="gallery">
+        <h2>Campus Gallery</h2>
+        <img src="images/campus.png" width="250" alt="Campus">
+        <img src="images/library.png" width="250" alt="Library">
+        <img src="images/lab.png" width="250" alt="Lab">
+        <img src="images/students.png" width="250" alt="Students">
+    </section>
+    <section>
+        <h2>Campus Tour</h2>
+        <video width="500" controls>
+            <source src="video/campus.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+    </section>
+    <section>
+        <h2>Welcome Message</h2>
+        <audio controls>
+            <source src="audio/welcome.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+    </section>
+    <section>
+        <h2>Our Location</h2>
+        <iframe
+            src="https://maps.google.com/maps?q=karachi&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            width="600"
+            height="350"
+            style="border:0;"
+            loading="lazy">
+        </iframe>
+    </section>
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: info@nexusuniversity.com</p>
+        <p>Phone: +92 300 1234567</p>
+        <p>
+            <a href="#">Facebook</a> |
+            <a href="#">Instagram</a> |
+            <a href="#">LinkedIn</a>
+        </p>
+    </section>
+    <footer>
+        <p>&copy; 2026 Nexus University | Made with Anum</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
