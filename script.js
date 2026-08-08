@@ -16,7 +16,7 @@ navLinks.forEach(link => {
 
 
 // ===============================
-// 2. Admission Form Validation
+// Admission Form Validation
 // ===============================
 
 const form = document.querySelector('form');
@@ -24,58 +24,103 @@ const form = document.querySelector('form');
 form.addEventListener('submit', function (e) {
     e.preventDefault();
 
-    const name = document.querySelector('#name').value.trim();
-    const email = document.querySelector('#email').value.trim();
-    const phone = document.querySelector('#phone').value.trim();
-    const dob = document.querySelector('#dob').value;
+    // Remove previous errors
+    document.querySelectorAll('.error-message').forEach(error => {
+        error.remove();
+    });
+
+    const name = document.querySelector('#name');
+    const email = document.querySelector('#email');
+    const phone = document.querySelector('#phone');
+    const dob = document.querySelector('#dob');
     const gender = document.querySelector('input[name="gender"]:checked');
-    const program = document.querySelector('#program').value;
-    const address = document.querySelector('#address').value.trim();
-    const agree = document.querySelector('#agree').checked;
+    const address = document.querySelector('#address');
+    const agree = document.querySelector('#agree');
 
-    if (name === '') {
-        alert('Please enter your full name.');
+    // Name
+    if (name.value.trim() === '') {
+        showError(name, 'Please enter your full name.');
+        name.focus();
         return;
     }
 
-    if (email === '') {
-        alert('Please enter your email.');
+    // Email
+    if (email.value.trim() === '') {
+        showError(email, 'Please enter your email.');
+        email.focus();
         return;
     }
 
-    if (phone === '') {
-        alert('Please enter your phone number.');
+    // Phone
+    if (phone.value.trim() === '') {
+        showError(phone, 'Please enter your phone number.');
+        phone.focus();
         return;
     }
 
-    if (dob === '') {
-        alert('Please select your date of birth.');
+    // Date of Birth
+    if (dob.value === '') {
+        showError(dob, 'Please select your date of birth.');
+        dob.focus();
         return;
     }
 
+    // Gender
     if (!gender) {
-        alert('Please select your gender.');
+        showError(
+            document.querySelector('input[name="gender"]'),
+            'Please select your gender.'
+        );
+        document.querySelector('input[name="gender"]').focus();
         return;
     }
 
-    if (address === '') {
-        alert('Please enter your address.');
+    // Address
+    if (address.value.trim() === '') {
+        showError(address, 'Please enter your address.');
+        address.focus();
         return;
     }
 
-    if (!agree) {
-        alert('Please agree to the terms and conditions.');
+    // Terms
+    if (!agree.checked) {
+        showError(agree, 'Please agree to the terms and conditions.');
+        agree.focus();
         return;
     }
 
-    alert(
-        `Application Submitted Successfully!\n\n` +
-        `Name: ${name}\n` +
-        `Program: ${program}`
-    );
+    // Success
+    const successMessage = document.createElement('p');
+
+    successMessage.textContent = 'Application Submitted Successfully!';
+    successMessage.style.color = 'green';
+    successMessage.style.fontWeight = 'bold';
+    successMessage.style.marginTop = '15px';
+
+    form.appendChild(successMessage);
 
     form.reset();
 });
+
+
+// ===============================
+// Show Error Message
+// ===============================
+
+function showError(input, message) {
+
+    const error = document.createElement('p');
+
+    error.className = 'error-message';
+    error.textContent = message;
+
+    error.style.color = 'red';
+    error.style.fontSize = '14px';
+    error.style.marginTop = '-15px';
+    error.style.marginBottom = '15px';
+
+    input.parentNode.insertBefore(error, input.nextSibling);
+}
 
 
 // ===============================
