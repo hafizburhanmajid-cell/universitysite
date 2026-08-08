@@ -1,7 +1,3 @@
-/* ===========================
-   RESET
-=========================== */
-
 *{
     margin:0;
     padding:0;
@@ -14,10 +10,6 @@ body{
     color:#333;
     line-height:1.6;
 }
-
-/* ===========================
-   HEADER
-=========================== */
 
 header{
     background:#003366;
@@ -66,10 +58,6 @@ nav ul li a:hover{
     color:gold;
 }
 
-/* ===========================
-   HERO
-=========================== */
-
 .hero{
     height:90vh;
 
@@ -116,10 +104,6 @@ nav ul li a:hover{
     background:#436394;
 }
 
-/* ===========================
-   SECTIONS
-=========================== */
-
 section{
     padding:70px 8%;
 }
@@ -134,18 +118,10 @@ section p{
     margin-bottom:20px;
 }
 
-/* ===========================
-   ABOUT
-=========================== */
-
 #about ul{
     margin-left:30px;
     margin-top:15px;
 }
-
-/* ===========================
-   TABLE
-=========================== */
 
 table{
     width:100%;
@@ -164,10 +140,6 @@ td{
     padding:15px;
     text-align:center;
 }
-
-/* ===========================
-   FORM
-=========================== */
 
 form{
     background:white;
@@ -221,10 +193,6 @@ input[type=checkbox]{
     margin-right:5px;
 }
 
-/* ===========================
-   GALLERY
-=========================== */
-
 #gallery{
     text-align:center;
 }
@@ -242,10 +210,6 @@ input[type=checkbox]{
     transform:scale(1.05);
 }
 
-/* ===========================
-   VIDEO
-=========================== */
-
 video{
     width:100%;
     max-width:700px;
@@ -253,18 +217,10 @@ video{
     margin:auto;
 }
 
-/* ===========================
-   AUDIO
-=========================== */
-
 audio{
     display:block;
     margin:auto;
 }
-
-/* ===========================
-   MAP
-=========================== */
 
 iframe{
     width:100%;
@@ -272,10 +228,6 @@ iframe{
     border:none;
     border-radius:10px;
 }
-
-/* ===========================
-   CONTACT
-=========================== */
 
 #contact{
     text-align:center;
@@ -291,10 +243,6 @@ iframe{
     color:orange;
 }
 
-/* ===========================
-   FOOTER
-=========================== */
-
 footer{
     background:#003366;
     color:white;
@@ -302,10 +250,6 @@ footer{
     padding:25px;
     margin-top:40px;
 }
-
-/* ===========================
-   RESPONSIVE
-=========================== */
 
 @media(max-width:768px){
 
