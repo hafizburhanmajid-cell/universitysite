@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: #f5f5f5;
@@ -14,7 +18,7 @@ body {
 
 /* ===============================
    Header / Navbar
-=============================== */
+================================ */
 
 header {
     background: #003366;
@@ -28,13 +32,14 @@ header {
 
     position: sticky;
     top: 0;
+
     z-index: 1000;
 }
 
 
 /* ===============================
    Logo
-=============================== */
+================================ */
 
 .logo {
     display: flex;
@@ -45,6 +50,7 @@ header {
 .logo img {
     width: 55px;
     height: 55px;
+    object-fit: contain;
 }
 
 .logo h2 {
@@ -53,31 +59,30 @@ header {
 
 
 /* ===============================
-   Navbar Links
-=============================== */
+   Navbar
+================================ */
 
 nav ul {
     list-style: none;
+
     display: flex;
+
     gap: 25px;
 }
 
 nav ul li a {
     color: white;
+
     text-decoration: none;
+
     font-weight: bold;
+
     transition: 0.3s;
 }
-
-
-/* Hover */
 
 nav ul li a:hover {
     color: #60a5fa;
 }
-
-
-/* Active Link */
 
 nav ul li a.active {
     color: #60a5fa;
@@ -85,73 +90,132 @@ nav ul li a.active {
 
 
 /* ===============================
+   Mobile Menu Button
+================================ */
+
+.menu-button {
+    display: none;
+
+    background: transparent;
+
+    color: white;
+
+    border: none;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    padding: 5px 10px;
+}
+
+.menu-button:hover {
+    background: transparent;
+}
+
+
+/* ===============================
    Hero
-=============================== */
+================================ */
 
 .hero {
-    height: 90vh;
+    width: 100%;
+
+    min-height: 90vh;
 
     background:
-        linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)),
+        linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.55)
+        ),
         url("images/bg.jpg");
 
     background-size: cover;
-    background-position: center;
+
+    background-position: center center;
+
     background-repeat: no-repeat;
 
     display: flex;
+
     justify-content: center;
+
     align-items: center;
 
     text-align: center;
 
     color: white;
+
+    scroll-margin-top: 90px;
+}
+
+.hero-text {
+    width: 100%;
+
+    padding: 20px;
 }
 
 .hero h1 {
     font-size: 55px;
+
     margin-bottom: 20px;
 }
 
 .hero p {
     font-size: 22px;
+
     margin-bottom: 30px;
 }
 
 
 /* ===============================
    Button
-=============================== */
+================================ */
 
 .btn {
     display: inline-block;
+
     background: #003366;
+
     color: white;
+
     padding: 15px 35px;
+
     text-decoration: none;
+
     border-radius: 6px;
+
     font-size: 18px;
+
     font-weight: bold;
+
     transition: 0.3s ease;
 }
 
 .btn:hover {
     background: #436394;
+
+    transform: translateY(-3px);
 }
 
 
 /* ===============================
    Sections
-=============================== */
+================================ */
 
 section {
+    width: 100%;
+
     padding: 70px 8%;
+
     scroll-margin-top: 90px;
 }
 
 section h2 {
     color: #003366;
+
     margin-bottom: 20px;
+
     text-align: center;
 }
 
@@ -162,65 +226,82 @@ section p {
 
 /* ===============================
    About
-=============================== */
+================================ */
 
 #about ul {
     margin-left: 30px;
+
     margin-top: 15px;
 }
 
 
 /* ===============================
    Courses Table
-=============================== */
+================================ */
 
 table {
     width: 100%;
+
     border-collapse: collapse;
+
     background: white;
 }
 
 th {
     background: #003366;
+
     color: white;
 }
 
 th,
 td {
     border: 1px solid #ccc;
+
     padding: 15px;
+
     text-align: center;
 }
 
 
 /* ===============================
    Admission Form
-=============================== */
+================================ */
 
 form {
     background: white;
+
     padding: 35px;
+
     border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+
+    box-shadow:
+        0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 label {
     font-weight: bold;
 }
 
-input[type=text],
-input[type=email],
-input[type=tel],
-input[type=date],
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
 select,
 textarea {
     width: 100%;
+
     padding: 12px;
+
     margin-top: 8px;
+
     margin-bottom: 20px;
+
     border: 1px solid #ccc;
+
     border-radius: 5px;
+
     font-size: 16px;
+
     transition: 0.3s;
 }
 
@@ -230,94 +311,133 @@ textarea {
 
 
 /* ===============================
-   Invalid Input
-=============================== */
+   Input Error
+================================ */
 
 .input-error {
     border: 2px solid red !important;
-    background: #fff5f5;
+
+    background: #fff5f5 !important;
+
+    outline: none;
+}
+
+.input-error:focus {
+    border-color: red !important;
+
+    box-shadow:
+        0 0 5px rgba(255, 0, 0, 0.3);
 }
 
 
 /* ===============================
-   Radio Button Error
-=============================== */
+   Gender Error
+================================ */
 
-.radio-error {
+#genderGroup.radio-error {
     border: 2px solid red;
+
+    background: #fff5f5;
+
     padding: 10px;
+
     border-radius: 5px;
 }
 
 
 /* ===============================
    Checkbox Error
-=============================== */
+================================ */
 
-.checkbox-error {
+#agreeGroup.checkbox-error {
     border: 2px solid red;
+
+    background: #fff5f5;
+
     padding: 10px;
+
     border-radius: 5px;
 }
 
 
 /* ===============================
    Error Message
-=============================== */
+================================ */
 
 .error-message {
     color: red;
+
     font-size: 14px;
+
     margin-top: -15px;
+
     margin-bottom: 15px;
 }
 
 
 /* ===============================
    Success Message
-=============================== */
+================================ */
 
 .success-message {
     color: green;
+
     font-weight: bold;
+
     margin-top: 15px;
+
+    padding: 10px;
+
+    background: #ecfdf5;
+
+    border-radius: 5px;
 }
 
 
 /* ===============================
    Submit Button
-=============================== */
+================================ */
 
-button {
+form button {
     background: #003366;
+
     color: white;
+
     border: none;
+
     padding: 14px 30px;
+
     border-radius: 5px;
+
     cursor: pointer;
+
     font-size: 16px;
+
     transition: 0.3s;
 }
 
-button:hover {
+form button:hover {
     background: #0055aa;
+
+    transform: translateY(-2px);
 }
 
 
 /* ===============================
    Radio & Checkbox
-=============================== */
+================================ */
 
-input[type=radio],
-input[type=checkbox] {
+input[type="radio"],
+input[type="checkbox"] {
     width: auto;
+
     margin-right: 5px;
 }
 
 
 /* ===============================
    Gallery
-=============================== */
+================================ */
 
 #gallery {
     text-align: center;
@@ -325,11 +445,18 @@ input[type=checkbox] {
 
 #gallery img {
     width: 250px;
+
     height: 180px;
+
     object-fit: cover;
+
     border-radius: 10px;
+
     margin: 10px;
-    transition: .4s;
+
+    transition: 0.4s;
+
+    cursor: pointer;
 }
 
 #gallery img:hover {
@@ -339,41 +466,50 @@ input[type=checkbox] {
 
 /* ===============================
    Video
-=============================== */
+================================ */
 
 video {
     width: 100%;
+
     max-width: 700px;
+
     display: block;
+
     margin: auto;
 }
 
 
 /* ===============================
    Audio
-=============================== */
+================================ */
 
 audio {
     display: block;
+
     margin: auto;
+
+    max-width: 100%;
 }
 
 
 /* ===============================
    Map
-=============================== */
+================================ */
 
 iframe {
     width: 100%;
+
     height: 400px;
+
     border: none;
+
     border-radius: 10px;
 }
 
 
 /* ===============================
    Contact
-=============================== */
+================================ */
 
 #contact {
     text-align: center;
@@ -381,7 +517,9 @@ iframe {
 
 #contact a {
     color: #003366;
+
     text-decoration: none;
+
     font-weight: bold;
 }
 
@@ -392,49 +530,180 @@ iframe {
 
 /* ===============================
    Footer
-=============================== */
+================================ */
 
 footer {
     background: #003366;
+
     color: white;
+
     text-align: center;
+
     padding: 25px;
+
     margin-top: 40px;
 }
 
 
 /* ===============================
    Mobile
-=============================== */
+================================ */
 
-@media(max-width: 768px) {
+@media (max-width: 768px) {
+
+    /* Header */
 
     header {
-        flex-direction: column;
-        padding: 20px;
+        flex-direction: row;
+
+        padding: 12px 20px;
+
+        position: sticky;
+
+        top: 0;
+    }
+
+
+    /* Logo */
+
+    .logo h2 {
+        font-size: 20px;
+    }
+
+    .logo img {
+        width: 45px;
+
+        height: 45px;
+    }
+
+
+    /* Hamburger */
+
+    .menu-button {
+        display: block;
+    }
+
+
+    /* Mobile Navigation */
+
+    nav {
+        display: none;
+
+        position: absolute;
+
+        top: 100%;
+
+        left: 0;
+
+        width: 100%;
+
+        background: #003366;
+
+        z-index: 1000;
+    }
+
+    nav.show {
+        display: block;
     }
 
     nav ul {
         flex-direction: column;
-        align-items: center;
-        margin-top: 20px;
+
+        gap: 0;
+
+        width: 100%;
+    }
+
+    nav ul li {
+        width: 100%;
+
+        text-align: center;
+    }
+
+    nav ul li a {
+        display: block;
+
+        width: 100%;
+
+        padding: 14px;
+
+        border-top: 1px solid
+            rgba(255, 255, 255, 0.1);
+    }
+
+
+    /* ===============================
+       FIX HERO MOBILE WIDTH
+    ================================ */
+
+    .hero {
+        width: 100%;
+
+        min-height: 75vh;
+
+        margin: 0;
+
+        padding: 30px 20px;
+
+        background-size: cover;
+
+        background-position: center center;
     }
 
     .hero h1 {
         font-size: 35px;
+
+        line-height: 1.2;
     }
 
     .hero p {
         font-size: 18px;
     }
 
+
+    /* Sections */
+
     section {
-        width: 95%;
+        width: 100%;
+
+        padding: 50px 5%;
     }
+
+
+    /* Table */
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px 5px;
+    }
+
+
+    /* Form */
+
+    form {
+        padding: 20px;
+    }
+
+
+    /* Gallery */
 
     #gallery img {
         width: 100%;
+
         height: auto;
+
+        margin: 10px 0;
+    }
+
+
+    /* Map */
+
+    iframe {
+        height: 300px;
     }
 
 }
